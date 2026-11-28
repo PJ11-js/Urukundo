@@ -17,6 +17,8 @@ import ChatDetailScreen from './components/ChatDetailScreen';
 import LikesScreen from './components/LikesScreen';
 import FeedbackScreen from './components/FeedbackScreen';
 import InstallBanner from './components/InstallBanner';
+import PlayTesterBanner from './components/PlayTesterBanner';
+import { isAndroid, isInPlayApp } from './services/installPrompt';
 import GenderUpdateScreen from './components/GenderUpdateScreen';
 import BottomNav from './components/BottomNav';
 import ThemeToggle, { Theme } from './components/ThemeToggle';
@@ -608,7 +610,8 @@ const App: React.FC = () => {
         />
       )}
 
-      <InstallBanner lang={lang} />
+      {/* Sur Android : recruter des testeurs Play Store plutôt que proposer la PWA. */}
+      {isAndroid() ? (!isInPlayApp() && <PlayTesterBanner lang={lang} />) : <InstallBanner lang={lang} />}
       <header className="px-6 py-4 flex justify-between items-center bg-white border-b border-gray-100 z-10 flex-shrink-0">
         <h1 className="text-2xl font-black tracking-tighter" style={{ color: '#ce1126' }}>
           URUKUNDO <span className="text-gray-300 font-light">| 🇧🇮</span>

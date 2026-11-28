@@ -41,3 +41,15 @@ export const promptInstall = async (): Promise<boolean> => {
   notify();
   return true;
 };
+
+export const isAndroid = () => /Android/i.test(navigator.userAgent);
+
+// Vrai quand la page tourne dans l'app Play Store (TWA). Chrome ne donne le
+// referrer android-app:// qu'au premier chargement : on le mémorise.
+const TWA_KEY = 'urukundo_in_twa';
+try {
+  if (document.referrer.startsWith('android-app://com.urukundoapp.app')) sessionStorage.setItem(TWA_KEY, '1');
+} catch {}
+export const isInPlayApp = () => {
+  try { return sessionStorage.getItem(TWA_KEY) === '1'; } catch { return false; }
+};
